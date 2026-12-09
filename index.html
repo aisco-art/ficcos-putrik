@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pertemuan 1 – File, Browsing &amp; Email</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E6EEF5; --ink:#14213D; --muted:#4B5C78; --card:#FFFFFF;
+  --teal:#0F8B8D; --sun:#FFB703; --coral:#E4572E; --line:#C5D2E0;
+  --head:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Nunito Sans','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(16px,1.5vw,22px);line-height:1.5;overflow:hidden}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vw,32px) clamp(8px,2vw,32px) 64px}
+.win{width:min(1200px,100%);height:100%;max-height:780px;background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--ink);color:#fff;font-size:.8em}
+.bar i{width:12px;height:12px;border-radius:50%;background:var(--coral)}
+.bar i:nth-child(2){background:var(--sun)}.bar i:nth-child(3){background:#3BB273}
+.bar span{margin-left:10px;opacity:.85}
+.slide{display:none;flex:1;overflow:auto;padding:clamp(18px,3vw,44px)}
+.slide.on{display:block;animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--head);line-height:1.1}
+h1{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:800;margin-bottom:.6em}
+h3{font-size:1.15em;font-weight:600;margin-bottom:.3em}
+p{max-width:62ch}
+.sub{color:var(--muted);margin-top:.6em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.box{border:2px solid var(--ink);border-radius:10px;padding:16px;background:#fff}
+.box.t{background:#D7F0F0}.box.s{background:#FFF0C2}.box.c{background:#FFE0D6}
+.big{font-size:2.2em;line-height:1}
+ul,ol{padding-left:1.3em}li{margin:.3em 0}
+kbd{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:#fff;border:2px solid var(--ink);border-bottom-width:4px;border-radius:6px;padding:1px 8px;white-space:nowrap}
+code{font-family:ui-monospace,Consolas,monospace;background:#EEF3F8;border-radius:4px;padding:1px 6px}
+.slide.cover.on{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.chip{display:inline-block;background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:2px 14px;font-weight:700;font-size:.85em;margin-bottom:14px;align-self:flex-start}
+.tree{font-family:ui-monospace,Consolas,monospace;background:#EEF3F8;border:2px solid var(--ink);border-radius:10px;padding:14px 18px;line-height:1.7;overflow-x:auto;white-space:pre}
+.prak{background:#FFF7F3}
+.prak .tag{display:inline-block;background:var(--coral);color:#fff;font-family:var(--head);font-weight:800;padding:2px 14px;border-radius:6px;margin-bottom:10px}
+.time{float:right;font-weight:700;color:var(--coral)}
+.check{list-style:none;padding:0}
+.check li{margin:.5em 0}
+.check label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 14px}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--teal);flex:none}
+.check input:checked + span{text-decoration:line-through;color:var(--muted)}
+details{border:2px solid var(--ink);border-radius:10px;padding:10px 14px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:700}
+details[open]{background:#D7F0F0}
+.mail{border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.mail div{padding:8px 14px;border-bottom:2px solid var(--line)}
+.mail div:last-child{border:0;min-height:90px}
+.mail b{display:inline-block;width:6.5em;color:var(--teal)}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:10px clamp(10px,3vw,40px);background:var(--bg)}
+.nav button{font:700 1em var(--body);background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:6px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.nav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.nav button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.prog{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden;border:2px solid var(--ink)}
+.prog div{height:100%;width:0;background:var(--teal);transition:width .25s}
+.cnt{font-weight:700;min-width:4.5em;text-align:right}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.prog div{transition:none}}
+@media print{body{overflow:visible}.slide{display:block!important;page-break-after:always}.nav{display:none}.win{box-shadow:none;max-height:none}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="win">
+<div class="bar"><i></i><i></i><i></i><span id="ttl">Pertemuan-1</span></div>
+
+<!-- 1 COVER -->
+<section class="slide cover on" data-t="Pertemuan-1 / Selamat-datang">
+  <span class="chip">Pertemuan ke-1</span>
+  <h1>Kenalan dengan Komputer: Rapi, Terhubung, Berkirim Pesan</h1>
+  <p class="sub">Manajemen file, browsing, dan email — tiga keterampilan yang akan kamu pakai setiap hari.</p>
+  <p class="sub">Tekan <kbd>→</kbd> atau tombol “Lanjut” untuk memulai.</p>
+</section>
+
+<!-- 2 TUJUAN -->
+<section class="slide" data-t="Pertemuan-1 / Tujuan-Pelatihan">
+  <h2>Tujuan Pelatihan</h2>
+  <p>Di akhir pertemuan ini, siswa mampu:</p>
+  <div class="grid" style="margin-top:16px">
+    <div class="box t"><div class="big">📁</div><h3>1. Manajemen file</h3><p>Melakukan manajemen file di komputer.</p></div>
+    <div class="box s"><div class="big">🌐</div><h3>2. Browsing</h3><p>Melakukan aktivitas browsing dengan baik.</p></div>
+    <div class="box c"><div class="big">✉️</div><h3>3. Email</h3><p>Mengirim email.</p></div>
+  </div>
+</section>
+
+<!-- 3 JADWAL -->
+<section class="slide" data-t="Pertemuan-1 / Alur-Belajar">
+  <h2>Alur Belajar Hari Ini</h2>
+  <ol>
+    <li><b>Pembuka</b> – kenalan &amp; tujuan <span class="time">10 menit</span></li>
+    <li><b>Materi 1</b> – Manajemen file + <b>Praktik 1</b> <span class="time">40 menit</span></li>
+    <li><b>Materi 2</b> – Browsing + <b>Praktik 2</b> <span class="time">40 menit</span></li>
+    <li><b>Materi 3</b> – Email + <b>Praktik 3</b> <span class="time">40 menit</span></li>
+    <li><b>Kuis &amp; Rangkuman</b> <span class="time">15 menit</span></li>
+  </ol>
+  <div class="box s" style="margin-top:18px"><b>Aturan main:</b> boleh bertanya kapan saja, boleh salah, dan saling bantu teman di sebelah.</div>
+</section>
+
+<!-- 4 FILE: KONSEP -->
+<section class="slide" data-t="Pertemuan-1 / Materi-1 / Apa-itu-file">
+  <h2>Materi 1 · File &amp; Folder</h2>
+  <div class="grid">
+    <div class="box t"><h3>📄 File</h3><p>Satu data yang tersimpan: dokumen, foto, lagu, video. Punya <b>nama</b> dan <b>ekstensi</b>.</p><p><code>laporan.docx</code></p></div>
+    <div class="box s"><h3>📁 Folder</h3><p>Wadah untuk mengelompokkan file agar mudah dicari. Folder boleh berisi folder lain.</p></div>
+  </div>
+  <h3 style="margin-top:20px">Ekstensi yang sering ditemui</h3>
+  <p><code>.docx</code> dokumen Word · <code>.xlsx</code> tabel Excel · <code>.pdf</code> dokumen siap baca · <code>.jpg/.png</code> gambar · <code>.mp3</code> audio · <code>.zip</code> arsip</p>
+</section>
+
+<!-- 5 FILE: STRUKTUR & SHORTCUT -->
+<section class="slide" data-t="Pertemuan-1 / Materi-1 / Struktur-rapi">
+  <h2>Menata Folder dengan Rapi</h2>
+  <div class="grid">
+    <div class="tree">📁 Kursus-Komputer
+ ├─ 📁 Pertemuan-1
+ │   ├─ 📁 Latihan
+ │   └─ 📄 catatan.docx
+ └─ 📁 Tugas</div>
+    <div>
+      <h3>Pintasan keyboard penting</h3>
+      <ul>
+        <li><kbd>Ctrl</kbd>+<kbd>C</kbd> salin · <kbd>Ctrl</kbd>+<kbd>V</kbd> tempel</li>
+        <li><kbd>Ctrl</kbd>+<kbd>X</kbd> potong (pindah)</li>
+        <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> batalkan</li>
+        <li><kbd>F2</kbd> ganti nama</li>
+        <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> folder baru</li>
+        <li><kbd>Delete</kbd> hapus (masuk Recycle Bin)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub">Tips: beri nama yang jelas, misalnya <code>Tugas-Budi-01.docx</code>, bukan <code>file baru (2).docx</code>.</p>
+</section>
+
+<!-- 6 PRAKTIK 1 -->
+<section class="slide prak" data-t="Pertemuan-1 / PRAKTIK-1 / Manajemen-file">
+  <span class="tag">🛠 Praktik 1</span> <span class="time">± 25 menit</span>
+  <h2>Bangun Struktur Foldermu</h2>
+  <ul class="check">
+    <li><label><input type="checkbox"><span>Buka <b>File Explorer</b> (<kbd>Win</kbd>+<kbd>E</kbd>), masuk ke Desktop.</span></label></li>
+    <li><label><input type="checkbox"><span>Buat folder <code>Kursus-NamaKamu</code>, lalu di dalamnya folder <code>Pertemuan-1</code> dan <code>Tugas</code>.</span></label></li>
+    <li><label><input type="checkbox"><span>Buat file teks (klik kanan → New → Text Document) bernama <code>catatan.txt</code>, isi dengan namamu.</span></label></li>
+    <li><label><input type="checkbox"><span>Salin <code>catatan.txt</code> ke folder <code>Tugas</code> (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>).</span></label></li>
+    <li><label><input type="checkbox"><span>Ganti nama salinannya menjadi <code>catatan-salinan.txt</code> (<kbd>F2</kbd>).</span></label></li>
+    <li><label><input type="checkbox"><span>Hapus file salinan, lalu pulihkan dari <b>Recycle Bin</b>.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Tantangan:</b> kompres folder <code>Pertemuan-1</code> menjadi <code>.zip</code>.</span></label></li>
+  </ul>
+</section>
+
+<!-- 7 BROWSING: KONSEP -->
+<section class="slide" data-t="Pertemuan-1 / Materi-2 / Browsing">
+  <h2>Materi 2 · Browsing dengan Baik</h2>
+  <div class="grid">
+    <div class="box t"><h3>Browser</h3><p>Aplikasi untuk membuka internet: Chrome, Edge, Firefox.</p></div>
+    <div class="box s"><h3>Address bar</h3><p>Tempat mengetik alamat web <code>https://…</code> atau kata kunci pencarian.</p></div>
+    <div class="box c"><h3>Tab</h3><p>Buka banyak halaman sekaligus. <kbd>Ctrl</kbd>+<kbd>T</kbd> tab baru, <kbd>Ctrl</kbd>+<kbd>W</kbd> tutup.</p></div>
+  </div>
+  <h3 style="margin-top:20px">Cara mencari yang efektif</h3>
+  <ul>
+    <li>Pakai kata kunci singkat dan spesifik: <code>cara membuat folder di Windows</code></li>
+    <li>Tanda kutip untuk frasa persis: <code>"manajemen file"</code></li>
+    <li>Simpan situs favorit dengan <kbd>Ctrl</kbd>+<kbd>D</kbd> (bookmark)</li>
+  </ul>
+</section>
+
+<!-- 8 BROWSING: AMAN -->
+<section class="slide" data-t="Pertemuan-1 / Materi-2 / Aman-berinternet">
+  <h2>Browsing yang Aman &amp; Cerdas</h2>
+  <div class="grid">
+    <div class="box t"><h3>✅ Cek sebelum percaya</h3><ul><li>Siapa penulisnya?</li><li>Kapan dipublikasikan?</li><li>Ada sumber lain yang sama?</li></ul></div>
+    <div class="box c"><h3>⚠️ Waspada</h3><ul><li>Tautan “menang hadiah”</li><li>Minta password / kode OTP</li><li>Alamat web aneh: <code>bca-klaim-promo.xyz</code></li></ul></div>
+  </div>
+  <p class="sub">Gembok 🔒 di address bar berarti koneksi terenkripsi — tapi belum tentu situsnya terpercaya.</p>
+</section>
+
+<!-- 9 PRAKTIK 2 -->
+<section class="slide prak" data-t="Pertemuan-1 / PRAKTIK-2 / Browsing">
+  <span class="tag">🛠 Praktik 2</span> <span class="time">± 25 menit</span>
+  <h2>Misi Pencarian</h2>
+  <ul class="check">
+    <li><label><input type="checkbox"><span>Buka browser, cari: <code>cara menghemat baterai laptop</code>. Buka <b>3 hasil</b> di tab terpisah.</span></label></li>
+    <li><label><input type="checkbox"><span>Bandingkan ketiganya. Mana yang paling jelas? Catat alasannya di <code>catatan.txt</code>.</span></label></li>
+    <li><label><input type="checkbox"><span>Bookmark satu halaman terbaik (<kbd>Ctrl</kbd>+<kbd>D</kbd>).</span></label></li>
+    <li><label><input type="checkbox"><span>Cari <b>gambar</b> “candi Borobudur”, simpan satu ke folder <code>Pertemuan-1</code> (klik kanan → Save image as).</span></label></li>
+    <li><label><input type="checkbox"><span>Unduh sebuah <b>PDF</b> (cari: <code>panduan pengguna filetype:pdf</code>) dan cek file-nya di folder Downloads.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Tantangan:</b> temukan 1 contoh pesan/situs penipuan dan jelaskan ciri-cirinya kepada temanmu.</span></label></li>
+  </ul>
+</section>
+
+<!-- 10 EMAIL: KONSEP -->
+<section class="slide" data-t="Pertemuan-1 / Materi-3 / Email">
+  <h2>Materi 3 · Mengirim Email</h2>
+  <div class="mail">
+    <div><b>Kepada (To)</b> guru@contoh.com</div>
+    <div><b>Cc / Bcc</b> tembusan / tembusan tersembunyi</div>
+    <div><b>Subjek</b> Tugas Pertemuan 1 – Budi Santoso</div>
+    <div>Yth. Bapak/Ibu Guru,<br>Bersama email ini saya lampirkan tugas pertemuan 1.<br>Terima kasih.<br>Budi Santoso &nbsp; 📎 Tugas.zip</div>
+  </div>
+  <ul style="margin-top:14px">
+    <li><b>Subjek</b> harus singkat &amp; jelas.</li>
+    <li><b>Lampiran</b> 📎 untuk mengirim file — tunggu sampai terunggah penuh.</li>
+    <li><b>Cc</b> terlihat semua penerima; <b>Bcc</b> tersembunyi.</li>
+  </ul>
+</section>
+
+<!-- 11 EMAIL: ETIKA -->
+<section class="slide" data-t="Pertemuan-1 / Materi-3 / Etika-email">
+  <h2>Etika Menulis Email</h2>
+  <div class="grid">
+    <div class="box t"><h3>Lakukan</h3><ul><li>Salam pembuka &amp; penutup</li><li>Bahasa sopan, kalimat singkat</li><li>Periksa alamat penerima</li><li>Cek lampiran sebelum kirim</li></ul></div>
+    <div class="box c"><h3>Hindari</h3><ul><li>HURUF KAPITAL SEMUA</li><li>Subjek kosong</li><li>Membalas semua (Reply All) tanpa perlu</li><li>Membuka lampiran dari pengirim tak dikenal</li></ul></div>
+  </div>
+</section>
+
+<!-- 12 PRAKTIK 3 -->
+<section class="slide prak" data-t="Pertemuan-1 / PRAKTIK-3 / Email">
+  <span class="tag">🛠 Praktik 3</span> <span class="time">± 25 menit</span>
+  <h2>Kirim Emailmu</h2>
+  <ul class="check">
+    <li><label><input type="checkbox"><span>Masuk ke akun email (Gmail/Outlook). Belum punya? Buat akun baru bersama guru.</span></label></li>
+    <li><label><input type="checkbox"><span>Klik <b>Tulis / Compose</b>. Kirim email ke <b>teman sebelahmu</b> dengan subjek <code>Salam dari [Namamu]</code>.</span></label></li>
+    <li><label><input type="checkbox"><span>Tulis isi: salam, perkenalan 2 kalimat, dan penutup.</span></label></li>
+    <li><label><input type="checkbox"><span>Lampirkan <code>catatan.txt</code> dari folder <code>Tugas</code>, lalu kirim.</span></label></li>
+    <li><label><input type="checkbox"><span>Buka email dari temanmu, <b>balas</b> dengan sopan, dan unduh lampirannya.</span></label></li>
+    <li><label><input type="checkbox"><span><b>Tantangan:</b> kirim <code>Pertemuan-1.zip</code> ke guru dengan Cc ke temanmu.</span></label></li>
+  </ul>
+</section>
+
+<!-- 13 KUIS -->
+<section class="slide" data-t="Pertemuan-1 / Kuis-singkat">
+  <h2>Kuis Kilat</h2>
+  <p>Jawab dulu dalam hati, lalu klik untuk melihat jawaban.</p>
+  <details><summary>1. Pintasan keyboard untuk menyalin file?</summary><p><kbd>Ctrl</kbd>+<kbd>C</kbd> (tempel dengan <kbd>Ctrl</kbd>+<kbd>V</kbd>).</p></details>
+  <details><summary>2. Apa ekstensi pada <code>laporan.docx</code>?</summary><p><code>.docx</code> — menandakan file dokumen Word.</p></details>
+  <details><summary>3. Apa fungsi tab pada browser?</summary><p>Membuka beberapa halaman web sekaligus dalam satu jendela.</p></details>
+  <details><summary>4. Beda Cc dan Bcc?</summary><p>Cc terlihat oleh semua penerima, Bcc disembunyikan.</p></details>
+  <details><summary>5. Kamu menerima email “Anda menang undian, klik tautan ini!”. Apa yang dilakukan?</summary><p>Jangan klik. Itu ciri penipuan (phishing); hapus atau laporkan sebagai spam.</p></details>
+</section>
+
+<!-- 14 PENUTUP -->
+<section class="slide" data-t="Pertemuan-1 / Rangkuman">
+  <h2>Rangkuman &amp; Tugas</h2>
+  <div class="grid">
+    <div class="box t"><h3>📁 File</h3><p>Beri nama jelas, kelompokkan dalam folder.</p></div>
+    <div class="box s"><h3>🌐 Browsing</h3><p>Kata kunci tepat, cek sumber, waspada penipuan.</p></div>
+    <div class="box c"><h3>✉️ Email</h3><p>Subjek jelas, bahasa sopan, cek lampiran.</p></div>
+  </div>
+  <div class="box" style="margin-top:18px">
+    <h3>🏠 Tugas Mandiri</h3>
+    <p>Rapikan satu folder di komputer/HP-mu, lalu kirim email ke guru berisi <b>3 hal baru</b> yang kamu pelajari hari ini beserta lampiran foto struktur foldermu.</p>
+  </div>
+  <p class="sub">Sampai jumpa di Pertemuan 2! 👋</p>
+</section>
+
+</div></div>
+
+<div class="nav">
+  <button id="prev" aria-label="Slide sebelumnya">← Kembali</button>
+  <div class="prog" aria-hidden="true"><div id="bar"></div></div>
+  <span class="cnt" id="cnt">1 / 1</span>
+  <button id="next" aria-label="Slide berikutnya">Lanjut →</button>
+</div>
+
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  var bar=document.getElementById('bar'),cnt=document.getElementById('cnt'),ttl=document.getElementById('ttl');
+  function show(n){
+    i=Math.max(0,Math.min(s.length-1,n));
+    s.forEach(function(el,k){el.classList.toggle('on',k===i)});
+    s[i].scrollTop=0;
+    bar.style.width=((i+1)/s.length*100)+'%';
+    cnt.textContent=(i+1)+' / '+s.length;
+    ttl.textContent=s[i].getAttribute('data-t')||'';
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT')return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){show(i+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(i-1)}
+    else if(e.key==='Home'){show(0)}
+    else if(e.key==='End'){show(s.length-1)}
+  });
+  var h=0;try{h=parseInt(location.hash.slice(1),10);}catch(e){}
+  show(h?h-1:0);
+})();
+</script>
+</body>
+</html>
