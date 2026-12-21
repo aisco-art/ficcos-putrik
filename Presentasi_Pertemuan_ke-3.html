@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelatihan Komputer Dasar – Pertemuan ke-3</title>
+<style>
+:root{--bg:#eef2f6;--ink:#10202f;--mute:#4d6073;--card:#fff;--line:#c9d5e0;--a:#0b6e7a;--x:#1d6f42;--hl:#f2b01e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a26;--ink:#eaf1f7;--mute:#a3b6c7;--card:#172636;--line:#2c4156;--a:#4fc3cf;--x:#5cc98a;--hl:#f2b01e}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:clamp(15px,1.9vw,24px);line-height:1.5}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:6vh 8vw 10vh;overflow-y:auto}
+.slide.on{display:flex}
+h1{font-size:2.6em;line-height:1.1;font-weight:800;letter-spacing:-.02em;max-width:16ch}
+h2{font-size:1.7em;line-height:1.2;font-weight:700;margin-bottom:.7em;letter-spacing:-.01em}
+.sub{color:var(--mute);margin-top:.8em;max-width:42ch}
+.tag{display:inline-block;font-weight:600;font-size:.7em;padding:.15em .7em;border-radius:99px;margin-bottom:1em;align-self:flex-start;color:#fff;background:var(--a)}
+.tag.x{background:var(--x)}
+ul{list-style:none;padding:0;max-width:60ch}
+li{padding:.45em 0 .45em 1.3em;position:relative}
+li::before{content:"";position:absolute;left:0;top:1em;width:.55em;height:.55em;border-radius:2px;background:var(--a)}
+.x-th li::before{background:var(--x)}
+b{font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1em;max-width:1000px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9em 1.1em}
+.box h3{font-size:1em;margin-bottom:.3em}
+.box p{font-size:.85em;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2em;align-items:center;max-width:1100px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.slide{padding:5vh 6vw 12vh}}
+/* keyboard */
+.kb{display:flex;flex-direction:column;gap:.28em;align-items:flex-start;font-size:.62em;max-width:100%;overflow-x:auto;padding-bottom:.4em}
+.kr{display:flex;gap:.28em}
+.k{width:2.6em;height:2.6em;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#10202f;border:2px solid transparent}
+.k.home{border-color:#10202f;box-shadow:0 0 0 2px var(--card),0 0 0 4px #10202f}
+.sp{width:14em;height:2.2em;background:#b5bfc9;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#10202f;margin-left:4em}
+.f0{background:#f0a15f}.f1{background:#e8c26b}.f2{background:#3fa598}.f3{background:#59c3e3}.f4{background:#8fdaee}.f5{background:#5dbb8a}.f6{background:#f48a00}.f7{background:#e5705b}
+.leg{display:flex;flex-wrap:wrap;gap:.5em 1em;font-size:.6em;margin-top:.8em;max-width:46em}
+.leg span::before{content:"";display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:.4em;vertical-align:-.1em;background:var(--c)}
+/* table */
+table{border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:1000px;width:100%;font-size:.85em}
+th,td{text-align:left;padding:.6em .9em;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--a);color:#fff}
+.xl th{background:var(--x)}
+tr:last-child td{border-bottom:0}
+code{font-family:Consolas,"Courier New",monospace;background:var(--card);border:1px solid var(--line);padding:.05em .4em;border-radius:4px;font-size:.9em}
+/* sheet demo */
+.sheet{display:grid;grid-template-columns:2.2em repeat(4,minmax(4.6em,1fr));font-size:.8em;background:var(--card);border:1px solid var(--line);max-width:30em}
+.sheet div{border:1px solid var(--line);padding:.25em .5em;min-height:1.9em}
+.sheet .h{background:var(--bg);color:var(--mute);text-align:center;font-weight:600}
+.sheet .n{text-align:right}
+.sheet .sel{outline:3px solid var(--x);outline-offset:-3px;background:rgba(29,111,66,.12)}
+.formula{font-family:Consolas,monospace;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--x);padding:.5em .8em;margin:.6em 0;font-size:.85em;max-width:30em}
+.steps li::before{display:none}.steps{counter-reset:s}.steps li{counter-increment:s;padding-left:2.2em}
+.steps li::after{content:counter(s);position:absolute;left:0;top:.45em;width:1.5em;height:1.5em;border-radius:50%;background:var(--a);color:#fff;font-size:.8em;font-weight:700;display:flex;align-items:center;justify-content:center}
+.hero{background:linear-gradient(120deg,var(--a) 0 50%,var(--x) 50% 100%);height:.5em;width:7em;border-radius:99px;margin-bottom:1.2em}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1em;padding:.7em 1.5em;background:var(--card);border-top:1px solid var(--line);font-size:.65em}
+.nav button{font:inherit;font-weight:600;padding:.4em 1.1em;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.nav button:disabled{opacity:.4;cursor:default}
+.bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--a);transition:width .25s}
+#cnt{min-width:4.5em;text-align:right;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="slide on">
+  <div class="hero"></div>
+  <h1>Pelatihan Komputer Dasar</h1>
+  <p class="sub">Pertemuan ke-3: Mengetik 10 jari dan dasar-dasar Microsoft Excel</p>
+</section>
+
+<section class="slide">
+  <h2>Hari ini kita belajar dua hal</h2>
+  <div class="grid">
+    <div class="box"><h3>Bagian 1: Mengetik 10 jari</h3><p>Posisi jari yang benar, latihan di Learn-Typing, dan rutinitas harian.</p></div>
+    <div class="box"><h3>Bagian 2: Dasar Ms. Excel</h3><p>Antarmuka, format data, referensi sel, rumus dasar, lalu praktik.</p></div>
+  </div>
+</section>
+
+<!-- BAGIAN 1 -->
+<section class="slide">
+  <span class="tag">Bagian 1: Mengetik 10 jari</span>
+  <h2>Tujuan pembelajaran</h2>
+  <ul>
+    <li>Siswa mengetahui posisi jari yang benar di atas keyboard.</li>
+    <li>Siswa mampu mengetik menggunakan 10 jari dengan benar.</li>
+    <li>Siswa mampu mengetik tanpa melihat keyboard.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <span class="tag">Bagian 1: Mengetik 10 jari</span>
+  <h2>Posisi awal jari (Home Row)</h2>
+  <div class="two">
+    <ul>
+      <li><b>Tangan kiri:</b> kelingking di A, manis di S, tengah di D, telunjuk di F.</li>
+      <li><b>Tangan kanan:</b> telunjuk di J, tengah di K, manis di L, kelingking di ;</li>
+      <li><b>Ibu jari:</b> santai di atas Spasi.</li>
+      <li><b>Postur:</b> pergelangan sedikit terangkat, jari melengkung rileks.</li>
+    </ul>
+    <div>
+      <div class="kb" id="kb" aria-label="Diagram pembagian jari pada keyboard"></div>
+      <div class="leg" id="leg"></div>
+    </div>
+  </div>
+  <p class="sub">F dan J punya tonjolan kecil sebagai patokan tanpa melihat.</p>
+</section>
+
+<section class="slide">
+  <span class="tag">Bagian 1: Mengetik 10 jari</span>
+  <h2>Langkah memulai latihan di situs</h2>
+  <p class="sub" style="margin:0 0 .8em">learn-typing.com/id/learn</p>
+  <ul class="steps">
+    <li><b>Atur bahasa ke Indonesia.</b> Pilih kode bahasa "id" di ikon bendera agar kata latihan sesuai.</li>
+    <li><b>Pilih nomor pelajaran.</b> Pemula mulai dari Pelajaran 1 (huruf F dan J). Yang sudah menguasai baris tengah bisa lompat ke Pelajaran 52 (baris atas), 82 (baris bawah), atau 118 (kata).</li>
+    <li><b>Ikuti panduan layar.</b> Ketik tanpa menunduk. Gunakan keyboard virtual dan indikator jari.</li>
+    <li><b>Cek skor akhir.</b> Lihat Akurasi (%) dan Kecepatan (WPM). Capai akurasi minimal 95% sebelum lanjut.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <span class="tag">Bagian 1: Mengetik 10 jari</span>
+  <h2>Tahapan kurikulum di Learn-Typing</h2>
+  <table>
+    <tr><th>Tahap</th><th>Pelajaran</th><th>Fokus</th></tr>
+    <tr><td><b>Merangkak</b></td><td>1 – 117</td><td>Mengenal tombol per baris (tengah, atas, bawah) untuk membentuk ingatan otot.</td></tr>
+    <tr><td><b>Langkah Bayi</b></td><td>118 – 360</td><td>Merangkai tombol yang dikuasai menjadi kata dan frasa pendek.</td></tr>
+    <tr><td><b>Berjalan</b></td><td>361 – 432</td><td>Melatih irama pada teks bacaan mudah hingga sulit.</td></tr>
+    <tr><td><b>Berlari</b></td><td>433 – 504</td><td>Menaikkan kecepatan lewat bacaan panjang bertempo cepat.</td></tr>
+    <tr><td><b>Materi tambahan</b></td><td>505 – 624</td><td>Tombol Shift (huruf kapital) dan tanda baca.</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <span class="tag">Bagian 1: Mengetik 10 jari</span>
+  <h2>Rutinitas latihan harian (15–20 menit)</h2>
+  <div class="grid">
+    <div class="box"><h3>Pemanasan, 2–3 menit</h3><p>Menu Pemanasan: kombinasi huruf acak untuk melemaskan jari.</p></div>
+    <div class="box"><h3>Materi utama, 10–12 menit</h3><p>Selesaikan 3–5 pelajaran baru berurutan di menu Belajar.</p></div>
+    <div class="box"><h3>Uji kecepatan, 1–3 menit</h3><p>Menu Tes atau Tantangan Harian untuk mengukur WPM bersih.</p></div>
+    <div class="box"><h3>Pendinginan, 2–3 menit</h3><p>Menu Permainan atau cerita gratis untuk melatih kelancaran.</p></div>
+  </div>
+</section>
+
+<!-- BAGIAN 2 -->
+<section class="slide x-th xl">
+  <span class="tag x">Bagian 2: Dasar Ms. Excel</span>
+  <h2>Tujuan pelatihan</h2>
+  <ul>
+    <li>Siswa memahami skema kerja dan skema pelatihan Ms. Excel secara keseluruhan.</li>
+    <li>Siswa dapat mempraktikkan perintah-perintah dasar.</li>
+    <li>Siswa mampu mengirim email ke guru pengajar.</li>
+  </ul>
+</section>
+
+<section class="slide x-th xl">
+  <span class="tag x">Bagian 2: Dasar Ms. Excel</span>
+  <h2>Antarmuka dan struktur file</h2>
+  <div class="grid">
+    <div class="box"><h3>Workbook dan worksheet</h3><p>Workbook adalah file utamanya. Worksheet (sheet) adalah lembar kerja di dalamnya.</p></div>
+    <div class="box"><h3>Baris, kolom, sel, range</h3><p>Kolom berhuruf (A, B, C), baris berangka (1, 2, 3). Sel adalah pertemuannya, misalnya A1. Range adalah kumpulan sel, misalnya A1:C5.</p></div>
+    <div class="box"><h3>Menu utama</h3><p>Ribbon (Home, Insert, Page Layout, Formulas, Data, View), Quick Access Toolbar, Name Box, dan Formula Bar.</p></div>
+  </div>
+</section>
+
+<section class="slide x-th xl">
+  <span class="tag x">Bagian 2: Dasar Ms. Excel</span>
+  <h2>Input data dan pemformatan</h2>
+  <ul>
+    <li><b>Jenis data:</b> teks rata kiri, angka rata kanan, serta tanggal dan waktu.</li>
+    <li><b>Merapikan tabel:</b> Column Width, Row Height, Merge &amp; Center, Wrap Text, Border, Fill Color.</li>
+    <li><b>Number Format:</b> mata uang (Currency/Accounting), persentase (%), desimal, atau tanggal.</li>
+    <li><b>AutoFill:</b> tarik (drag) untuk membuat urutan angka, hari, bulan, atau menyalin rumus.</li>
+  </ul>
+</section>
+
+<section class="slide x-th xl">
+  <span class="tag x">Bagian 2: Dasar Ms. Excel</span>
+  <h2>Referensi sel</h2>
+  <div class="two">
+    <div>
+      <ul>
+        <li><b>Relatif</b> (<code>A1</code>): alamat berubah otomatis saat rumus disalin.</li>
+        <li><b>Absolut</b> (<code>$A$1</code>): simbol $ mengunci sel agar tidak bergeser saat disalin.</li>
+      </ul>
+      <p class="sub">Coba salin rumus di bawah ke baris 3 dan perhatikan mana yang bergeser.</p>
+    </div>
+    <div>
+      <div class="sheet" aria-label="Contoh lembar kerja">
+        <div class="h"></div><div class="h">A</div><div class="h">B</div><div class="h">C</div><div class="h">D</div>
+        <div class="h">1</div><div class="n sel">10</div><div class="n">5</div><div></div><div></div>
+        <div class="h">2</div><div class="n">20</div><div class="n">5</div><div class="n">=A2*$A$1</div><div></div>
+        <div class="h">3</div><div class="n">30</div><div class="n">5</div><div class="n">=A3*$A$1</div><div></div>
+      </div>
+      <div class="formula">=A2*$A$1 &nbsp;→ disalin ke bawah: =A3*$A$1</div>
+      <p class="sub" style="margin-top:.4em;font-size:.8em">A2 menjadi A3 (relatif). $A$1 tetap (absolut).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide xl">
+  <span class="tag x">Bagian 2: Dasar Ms. Excel</span>
+  <h2>Rumus dan fungsi dasar</h2>
+  <p style="margin-bottom:.8em">Operator: <code>+</code> tambah, <code>-</code> kurang, <code>*</code> kali, <code>/</code> bagi, <code>^</code> pangkat.</p>
+  <table>
+    <tr><th>Fungsi</th><th>Kegunaan</th><th>Contoh</th></tr>
+    <tr><td><b>SUM</b></td><td>Menjumlahkan data</td><td><code>=SUM(A1:A10)</code></td></tr>
+    <tr><td><b>AVERAGE</b></td><td>Mencari nilai rata-rata</td><td><code>=AVERAGE(A1:A10)</code></td></tr>
+    <tr><td><b>MAX / MIN</b></td><td>Nilai tertinggi / terendah</td><td><code>=MAX(A1:A10)</code></td></tr>
+    <tr><td><b>COUNT</b></td><td>Menghitung sel berisi angka</td><td><code>=COUNT(A1:A10)</code></td></tr>
+    <tr><td><b>COUNTA</b></td><td>Menghitung sel berisi data apa pun</td><td><code>=COUNTA(A1:A10)</code></td></tr>
+  </table>
+</section>
+
+<section class="slide x-th xl">
+  <span class="tag x">Bagian 2: Dasar Ms. Excel</span>
+  <h2>Kegiatan praktik</h2>
+  <ul class="steps">
+    <li>Buka file Excel Dasar di folder pertemuan ke-4. Pelajari dan kerjakan sheet <b>Basic</b>, <b>Fg.1_IF</b>, dan <b>Fg.2_IF</b> untuk latihan dasar.</li>
+    <li>Kerjakan sheet <b>latihan 1</b>, lalu kirim hasilnya ke instruktur dalam bentuk <b>file PDF</b>.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <div class="hero"></div>
+  <h2 style="font-size:2.2em">Ringkasan dan tugas</h2>
+  <ul>
+    <li>Latihan mengetik 10 jari setiap hari, 15–20 menit, akurasi minimal 95%.</li>
+    <li>Selesaikan sheet latihan Excel dan kirim PDF-nya ke instruktur lewat email.</li>
+  </ul>
+  <p class="sub">Ada pertanyaan?</p>
+</section>
+
+<div class="nav">
+  <button id="prev">Sebelumnya</button>
+  <div class="bar"><i id="pg"></i></div>
+  <span id="cnt"></span>
+  <button id="next">Berikutnya</button>
+</div>
+
+<script>
+// keyboard diagram
+var rows=[["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L",";"],["Z","X","C","V","B","N","M",",",".","/"]];
+var fing=[[0,1,2,3,3,4,4,5,6,7],[0,1,2,3,3,4,4,5,6,7],[0,1,2,3,3,4,4,5,6,7]];
+var offs=[0,1.2,2.4];
+var kb=document.getElementById("kb");
+rows.forEach(function(r,i){
+  var d=document.createElement("div");d.className="kr";d.style.marginLeft=offs[i]*0.6+"em";
+  r.forEach(function(c,j){
+    var k=document.createElement("div");
+    k.className="k f"+fing[i][j]+(i==1&&j!=4&&j!=5?" home":"");
+    k.textContent=c;d.appendChild(k);
+  });
+  kb.appendChild(d);
+});
+var sp=document.createElement("div");sp.className="sp";sp.textContent="SPASI (kedua ibu jari)";kb.appendChild(sp);
+var names=["Kelingking kiri","Manis kiri","Tengah kiri","Telunjuk kiri","Telunjuk kanan","Tengah kanan","Manis kanan","Kelingking kanan"];
+var cols=["#f0a15f","#e8c26b","#3fa598","#59c3e3","#8fdaee","#5dbb8a","#f48a00","#e5705b"];
+var leg=document.getElementById("leg");
+names.forEach(function(n,i){var s=document.createElement("span");s.style.setProperty("--c",cols[i]);s.textContent=n;leg.appendChild(s)});
+
+// navigation
+var S=document.querySelectorAll(".slide"),cur=0;
+function go(n){
+  cur=Math.max(0,Math.min(S.length-1,n));
+  S.forEach(function(s,i){s.classList.toggle("on",i==cur)});
+  S[cur].scrollTop=0;
+  document.getElementById("cnt").textContent=(cur+1)+" / "+S.length;
+  document.getElementById("pg").style.width=((cur+1)/S.length*100)+"%";
+  document.getElementById("prev").disabled=cur==0;
+  document.getElementById("next").disabled=cur==S.length-1;
+  if(location.hash!=="#"+(cur+1))history.replaceState(null,"","#"+(cur+1));
+}
+document.getElementById("prev").onclick=function(){go(cur-1)};
+document.getElementById("next").onclick=function(){go(cur+1)};
+document.addEventListener("keydown",function(e){
+  if(["ArrowRight","PageDown"," "].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}
+  else if(["ArrowLeft","PageUp"].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}
+  else if(e.key=="Home")go(0);else if(e.key=="End")go(S.length-1);
+  else if(e.key=="f"||e.key=="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+var tx=null;
+document.addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",function(e){
+  if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>60)go(cur+(dx<0?1:-1));tx=null;
+},{passive:true});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
